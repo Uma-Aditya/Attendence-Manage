@@ -1,0 +1,45 @@
+<div class="modal-overlay hidden" id="modalOverlay" onclick="if(event.target===this) window.closeModal()">
+  
+  <!-- Edit Session Modal -->
+  <div class="modal hidden" id="editModal">
+    <div class="modal-header">
+      <h3 class="font-serif-title text-[20px] font-normal">Edit Attendance Record</h3>
+      <button class="btn-icon" onclick="window.closeModal()">✕</button>
+    </div>
+    <div class="modal-body overflow-x-hidden" id="editModalBody"></div>
+    <div class="modal-footer justify-between w-full flex-wrap sm:flex-nowrap">
+       <button class="btn-ripple btn-danger h-[34px] px-3 order-2 sm:order-1" onclick="window.deleteAttendanceRecord()">Delete Record</button>
+       <div class="flex gap-2.5 order-1 sm:order-2 w-full sm:w-auto justify-end">
+         <button class="btn-ripple btn-secondary h-[34px] px-4" onclick="window.closeModal()">Cancel</button>
+         <button class="btn-ripple btn-primary h-[34px] px-5" onclick="window.saveEditedAttendance()">Save Changes</button>
+       </div>
+    </div>
+  </div>
+  
+  <!-- View Student Details Modal -->
+  <div class="modal hidden" id="studentModal">
+    <div class="modal-header">
+      <h3 class="font-serif-title text-[20px] font-normal" id="studentModalTitle">Student Details</h3>
+      <button class="btn-icon" onclick="window.closeModal()">✕</button>
+    </div>
+    <div class="modal-body" id="studentModalBody"></div>
+    <div class="modal-footer justify-between w-full">
+      <button class="btn-ripple btn-secondary h-[34px]" onclick="window.closeModal()">Close</button>
+      <button class="btn-ripple btn-danger h-[34px] px-4" onclick="window.deleteStudent()">Remove Student</button>
+    </div>
+  </div>
+  
+  <!-- Global Confirm Dialog Modal -->
+  <div class="modal hidden !max-w-[400px]" id="confirmModal">
+     <div class="modal-body text-center p-8">
+        <div class="text-[48px] text-accent mb-2 leading-none">⚠</div>
+        <h3 class="font-serif-title text-[24px] font-normal mb-2" id="confirmTitle">Are you sure?</h3>
+        <p class="text-text-secondary text-[13px] mb-6" id="confirmMsg">This action cannot be undone. Data will be permanently removed.</p>
+        <div class="flex gap-3 justify-center w-full">
+           <button class="btn-ripple btn-secondary flex-1" onclick="window.closeModal()">Cancel</button>
+           <button class="btn-ripple btn-primary !bg-danger !text-white hover:!bg-danger/80 flex-1" id="confirmBtn">Confirm</button>
+        </div>
+     </div>
+  </div>
+
+</div>

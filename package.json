@@ -1,0 +1,16 @@
+{
+  "name": "attendaura",
+  "version": "1.0.0",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "@supabase/supabase-js": "^2.99.1"
+  },
+  "devDependencies": {
+    "vite": "^5.2.0",
+    "vitest": "^4.1.9"
+  }
+}

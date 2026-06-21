@@ -1,0 +1,145 @@
+<div class="page-header mb-6">
+  <div class="flex items-center justify-between flex-wrap gap-4">
+    <div>
+      <h1 class="text-[32px] font-normal text-text-primary">
+        Task <span class="font-serif-title text-accent">Board</span>
+      </h1>
+      <p class="text-text-secondary mt-1 text-[13px]">Track attendance tasks, student follow-ups, and admin actions.</p>
+    </div>
+    <div class="flex items-center gap-2">
+      <button onclick="window.kanbanClearDone()" class="btn-ripple btn-secondary h-[36px] px-4 flex items-center gap-2 text-[12px]">
+        <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/></svg>
+        Clear Done
+      </button>
+      <button onclick="window.kanbanOpenAdd(null)" class="btn-ripple btn-primary h-[36px] px-5 flex items-center gap-2 text-[12.5px]">
+        <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+        Add Task
+      </button>
+    </div>
+  </div>
+</div>
+
+<!-- Kanban board -->
+<div class="kanban-board" id="kanbanBoard">
+
+  <!-- Column: To Do -->
+  <div class="kanban-col" id="col-todo" data-col="todo"
+       ondragover="event.preventDefault(); window.kanbanDragOver(this)"
+       ondragleave="window.kanbanDragLeave(this)"
+       ondrop="window.kanbanDrop(event, 'todo')">
+    <div class="kanban-col-header">
+      <div class="flex items-center gap-2">
+        <span class="w-2 h-2 rounded-full" style="background:#8A8070"></span>
+        <span class="kanban-col-title" style="color:#8A8070">To Do</span>
+      </div>
+      <span class="kanban-col-count" id="count-todo">0</span>
+    </div>
+    <div class="kanban-col-body" id="body-todo"></div>
+    <div class="kanban-add-btn" onclick="window.kanbanOpenAdd('todo')">+ Add card</div>
+  </div>
+
+  <!-- Column: In Progress -->
+  <div class="kanban-col" id="col-inprogress" data-col="inprogress"
+       ondragover="event.preventDefault(); window.kanbanDragOver(this)"
+       ondragleave="window.kanbanDragLeave(this)"
+       ondrop="window.kanbanDrop(event, 'inprogress')">
+    <div class="kanban-col-header">
+      <div class="flex items-center gap-2">
+        <span class="w-2 h-2 rounded-full" style="background:#C9883A"></span>
+        <span class="kanban-col-title" style="color:#C9883A">In Progress</span>
+      </div>
+      <span class="kanban-col-count" id="count-inprogress">0</span>
+    </div>
+    <div class="kanban-col-body" id="body-inprogress"></div>
+    <div class="kanban-add-btn" onclick="window.kanbanOpenAdd('inprogress')">+ Add card</div>
+  </div>
+
+  <!-- Column: Review -->
+  <div class="kanban-col" id="col-review" data-col="review"
+       ondragover="event.preventDefault(); window.kanbanDragOver(this)"
+       ondragleave="window.kanbanDragLeave(this)"
+       ondrop="window.kanbanDrop(event, 'review')">
+    <div class="kanban-col-header">
+      <div class="flex items-center gap-2">
+        <span class="w-2 h-2 rounded-full" style="background:#2E6B42"></span>
+        <span class="kanban-col-title" style="color:#2E6B42">Review</span>
+      </div>
+      <span class="kanban-col-count" id="count-review">0</span>
+    </div>
+    <div class="kanban-col-body" id="body-review"></div>
+    <div class="kanban-add-btn" onclick="window.kanbanOpenAdd('review')">+ Add card</div>
+  </div>
+
+  <!-- Column: Done -->
+  <div class="kanban-col" id="col-done" data-col="done"
+       ondragover="event.preventDefault(); window.kanbanDragOver(this)"
+       ondragleave="window.kanbanDragLeave(this)"
+       ondrop="window.kanbanDrop(event, 'done')">
+    <div class="kanban-col-header">
+      <div class="flex items-center gap-2">
+        <span class="w-2 h-2 rounded-full" style="background:#1E2B1A"></span>
+        <span class="kanban-col-title" style="color:#1E2B1A">Done</span>
+      </div>
+      <span class="kanban-col-count" id="count-done">0</span>
+    </div>
+    <div class="kanban-col-body" id="body-done"></div>
+    <div class="kanban-add-btn" onclick="window.kanbanOpenAdd('done')">+ Add card</div>
+  </div>
+
+</div>
+
+<!-- Add / Edit Task Modal -->
+<div id="kanbanAddModal" class="hidden">
+  <div class="bg-cream-surface border border-cream-border rounded-2xl shadow-2xl p-6 w-[440px] max-w-[95vw] flex flex-col gap-4" onclick="event.stopPropagation()">
+    <div class="flex items-center justify-between">
+      <span class="text-[15px] font-semibold text-text-primary" id="kanbanModalTitle">Add Task</span>
+      <button onclick="window.kanbanCloseModal()" class="w-7 h-7 rounded-full flex items-center justify-center hover:bg-cream-elevated text-text-muted text-[16px] leading-none">✕</button>
+    </div>
+
+    <div class="flex flex-col gap-1">
+      <label class="text-[11px] font-semibold uppercase tracking-wider text-text-secondary">Task Title *</label>
+      <input id="kanbanInputTitle" type="text" class="input-field" placeholder="e.g. Send attendance report to HOD">
+    </div>
+
+    <div class="flex flex-col gap-1">
+      <label class="text-[11px] font-semibold uppercase tracking-wider text-text-secondary">Description (optional)</label>
+      <textarea id="kanbanInputDesc" class="input-field resize-none" style="height:72px" placeholder="Any extra details..."></textarea>
+    </div>
+
+    <div class="grid grid-cols-2 gap-3">
+      <div class="flex flex-col gap-1">
+        <label class="text-[11px] font-semibold uppercase tracking-wider text-text-secondary">Column</label>
+        <select id="kanbanInputCol" class="select-field">
+          <option value="todo">To Do</option>
+          <option value="inprogress">In Progress</option>
+          <option value="review">Review</option>
+          <option value="done">Done</option>
+        </select>
+      </div>
+      <div class="flex flex-col gap-1">
+        <label class="text-[11px] font-semibold uppercase tracking-wider text-text-secondary">Priority</label>
+        <select id="kanbanInputPriority" class="select-field">
+          <option value="low">Low</option>
+          <option value="medium" selected>Medium</option>
+          <option value="high">High</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="grid grid-cols-2 gap-3">
+      <div class="flex flex-col gap-1">
+        <label class="text-[11px] font-semibold uppercase tracking-wider text-text-secondary">Tag / Label</label>
+        <input id="kanbanInputTag" type="text" class="input-field" placeholder="e.g. CSE-A, HOD">
+      </div>
+      <div class="flex flex-col gap-1">
+        <label class="text-[11px] font-semibold uppercase tracking-wider text-text-secondary">Due Date</label>
+        <input id="kanbanInputDue" type="date" class="input-field">
+      </div>
+    </div>
+
+    <div class="flex gap-2 mt-1">
+      <button onclick="window.kanbanSaveCard()" id="kanbanSaveBtn" class="btn-ripple btn-primary h-[38px] px-5 flex-1 text-[12.5px]">Save Task</button>
+      <button onclick="window.kanbanCloseModal()" class="btn-ripple btn-secondary h-[38px] px-5 text-[12.5px]">Cancel</button>
+    </div>
+  </div>
+</div>

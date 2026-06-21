@@ -1,0 +1,88 @@
+<div class="page-header mb-8 flex justify-between items-start">
+  <div>
+    <h1 class="text-[32px] font-normal text-text-primary">
+      Portal <span class="font-serif-title text-accent">Settings</span>
+    </h1>
+    <p class="text-text-secondary mt-1 text-[13px]">Configure institution defaults, timing thresholds, and academic year.</p>
+  </div>
+  <!-- Doodles: gear + compass -->
+  <div class="flex items-center gap-3 opacity-25 pointer-events-none shrink-0 -mt-2">
+    <svg class="w-12 h-12 text-accent rotate-[20deg]" viewBox="0 0 24 24"><use href="#doodle-settings"/></svg>
+    <svg class="w-14 h-14 text-accent rotate-[-5deg]" viewBox="0 0 60 60"><use href="#doodle-compass"/></svg>
+  </div>
+</div>
+
+<div class="flex flex-col gap-6 max-w-[720px]">
+
+  <!-- General Config Card -->
+  <div class="card bg-cream-surface border border-cream-border rounded-xl p-6 relative overflow-hidden">
+    <svg class="absolute -bottom-4 -right-4 w-24 h-24 text-accent opacity-[0.07] rotate-[20deg] pointer-events-none" viewBox="0 0 60 60"><use href="#doodle-leaf"/></svg>
+    <h3 class="text-[15px] font-semibold text-text-primary mb-5 pb-2 border-b border-cream-border">General Configuration</h3>
+    <div class="flex flex-col gap-4">
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <div class="flex flex-col gap-1.5">
+          <label for="settingInstitutionName" class="text-[11px] font-semibold text-text-secondary uppercase tracking-wider">Institution Name</label>
+          <input type="text" id="settingInstitutionName" class="input-field" placeholder="AttendAura Academy">
+        </div>
+        <div class="flex flex-col gap-1.5">
+          <label for="settingAcademicYear" class="text-[11px] font-semibold text-text-secondary uppercase tracking-wider">Academic Year</label>
+          <input type="text" id="settingAcademicYear" class="input-field" placeholder="2025-2026">
+        </div>
+      </div>
+      <div class="flex flex-col gap-1.5">
+        <label for="settingThreshold" class="text-[11px] font-semibold text-text-secondary uppercase tracking-wider">
+          Minimum Attendance Threshold (%)
+        </label>
+        <div class="flex items-center gap-3">
+          <input type="number" id="settingThreshold" class="input-field !w-[100px]" min="0" max="100" placeholder="75">
+          <span class="text-[12px] text-text-secondary">Students below this % will be flagged in reports.</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Session Shift Config Card -->
+  <div class="card bg-cream-surface border border-cream-border rounded-xl p-6 relative overflow-hidden">
+    <svg class="absolute -bottom-4 -right-4 w-24 h-24 text-accent opacity-[0.07] rotate-[-15deg] pointer-events-none" viewBox="0 0 24 24"><use href="#doodle-clock"/></svg>
+    <h3 class="text-[15px] font-semibold text-text-primary mb-5 pb-2 border-b border-cream-border">Session Shift Configuration</h3>
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+      <div>
+        <p class="text-[12px] font-semibold text-text-primary mb-3">🌅 Morning Shift (P1 – P4)</p>
+        <div class="flex flex-col gap-3">
+          <div class="flex flex-col gap-1">
+            <label for="settingMorningStart" class="text-[10.5px] font-semibold text-text-secondary uppercase tracking-wider">Start Time</label>
+            <input type="time" id="settingMorningStart" class="input-field">
+          </div>
+          <div class="flex flex-col gap-1">
+            <label for="settingMorningEnd" class="text-[10.5px] font-semibold text-text-secondary uppercase tracking-wider">End Time</label>
+            <input type="time" id="settingMorningEnd" class="input-field">
+          </div>
+        </div>
+      </div>
+      <div>
+        <p class="text-[12px] font-semibold text-text-primary mb-3">🌇 Afternoon Shift (P5 – P7)</p>
+        <div class="flex flex-col gap-3">
+          <div class="flex flex-col gap-1">
+            <label for="settingAfternoonStart" class="text-[10.5px] font-semibold text-text-secondary uppercase tracking-wider">Start Time</label>
+            <input type="time" id="settingAfternoonStart" class="input-field">
+          </div>
+          <div class="flex flex-col gap-1">
+            <label for="settingAfternoonEnd" class="text-[10.5px] font-semibold text-text-secondary uppercase tracking-wider">End Time</label>
+            <input type="time" id="settingAfternoonEnd" class="input-field">
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Action Buttons -->
+  <div class="flex gap-3">
+    <button id="settingsSaveBtn" class="btn-ripple btn-primary flex-1 h-[42px] font-semibold">
+      Save Configuration
+    </button>
+    <button id="settingsResetBtn" class="btn-ripple btn-secondary h-[42px] px-5 font-semibold">
+      Reset Defaults
+    </button>
+  </div>
+
+</div>

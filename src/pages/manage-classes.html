@@ -1,0 +1,65 @@
+<div class="page-header mb-8 flex justify-between items-start">
+  <div>
+    <h1 class="text-[32px] font-normal text-text-primary">
+      Manage <span class="font-serif-title text-accent">Classes</span>
+    </h1>
+    <p class="text-text-secondary mt-1 text-[13px]">Configure academic years and sections.</p>
+  </div>
+  <!-- Doodles: open book + cap -->
+  <div class="flex items-center gap-2 opacity-25 pointer-events-none shrink-0 -mt-2">
+    <svg class="w-14 h-14 text-accent rotate-[6deg]" viewBox="0 0 60 60"><use href="#doodle-open-book"/></svg>
+    <svg class="w-10 h-10 text-accent rotate-[-12deg]" viewBox="0 0 24 24"><use href="#doodle-grad-cap"/></svg>
+  </div>
+</div>
+
+<div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
+  <!-- Years Card -->
+  <div class="card bg-cream-surface border border-cream-border rounded-xl p-6 flex flex-col items-start gap-4">
+    <h3 class="text-[11px] font-bold text-text-secondary uppercase tracking-wider border-b border-cream-border pb-2 w-full m-0">Add Year / Batch</h3>
+    <div class="w-full flex flex-col gap-1">
+      <label class="text-[11px] font-semibold text-text-secondary uppercase tracking-wider">Year Label</label>
+      <div class="flex gap-2 w-full">
+        <input type="text" id="newYear" class="input-field flex-1" placeholder="e.g. 1st Year (2023-27)" onkeydown="if(event.key==='Enter') window.addYear()">
+        <button class="btn-ripple btn-primary h-[36px]" onclick="window.addYear()">Add</button>
+      </div>
+    </div>
+    <div class="w-full mt-2">
+      <div class="text-[11px] font-semibold text-text-secondary uppercase tracking-wider mb-2">Existing Years</div>
+      <div class="tag-list" id="yearList">
+        <div class="empty-state-message text-center text-text-muted py-4">Loading years...</div>
+      </div>
+    </div>
+  </div>
+  
+  <!-- Sections Card -->
+  <div class="card bg-cream-surface border border-cream-border rounded-xl p-6 flex flex-col items-start gap-4">
+    <h3 class="text-[11px] font-bold text-text-secondary uppercase tracking-wider border-b border-cream-border pb-2 w-full m-0">Add Section</h3>
+    <div class="w-full flex flex-col gap-1.5">
+      <label class="text-[11px] font-semibold text-text-secondary uppercase tracking-wider">Select Parent Year</label>
+      <select id="sectionYear" class="select-field w-full"></select>
+    </div>
+    <div class="w-full flex flex-col gap-1">
+      <label class="text-[11px] font-semibold text-text-secondary uppercase tracking-wider">Section Label</label>
+      <div class="flex gap-2 w-full">
+        <input type="text" id="newSection" class="input-field flex-1" placeholder="e.g. CSE-A" onkeydown="if(event.key==='Enter') window.addSection()">
+        <button class="btn-ripple btn-primary h-[36px]" onclick="window.addSection()">Add</button>
+      </div>
+    </div>
+    <div class="w-full mt-2">
+      <div class="text-[11px] font-semibold text-text-secondary uppercase tracking-wider mb-2 border-b border-cream-border pb-1">Existing Sections</div>
+      <div class="sections-display flex flex-col gap-3" id="sectionsList">
+         <div class="empty-state-message text-center text-text-muted py-4">Loading sections...</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Danger Zone -->
+<div class="card border border-danger/30 bg-danger-bg/5 rounded-xl p-6 mt-6">
+  <h3 class="mb-2 text-danger font-bold uppercase tracking-wider text-[13px]">⚡ Danger Zone</h3>
+  <p class="text-text-secondary text-[13px] mb-4">Reset the database or clear specific data records permanently. These operations cannot be undone.</p>
+  <div class="flex flex-wrap gap-3">
+    <button class="btn-ripple btn-danger h-[36px] px-4" onclick="window.clearAttendanceOnly()">Clear Attendance Records Only</button>
+    <button class="btn-ripple btn-secondary !text-danger !border-danger/30 hover:!bg-danger-bg h-[36px] px-4" onclick="window.clearAllData()">Reset Entire Database</button>
+  </div>
+</div>

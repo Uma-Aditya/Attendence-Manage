@@ -1,0 +1,128 @@
+<div class="page-header mb-8 flex justify-between items-start relative">
+  <div>
+    <h1 class="text-[32px] font-normal text-text-primary">
+      Manage <span class="font-serif-title text-accent">Students</span>
+    </h1>
+    <p class="text-text-secondary mt-1 text-[13px]">Upload and manage your student roster.</p>
+  </div>
+  <!-- Doodles top-right -->
+  <div class="flex items-center gap-3 opacity-30 pointer-events-none -mt-2 shrink-0">
+    <svg class="w-14 h-14 text-accent rotate-[-8deg]" viewBox="0 0 60 60"><use href="#doodle-people"/></svg>
+    <svg class="w-10 h-10 text-accent" viewBox="0 0 50 50"><use href="#doodle-sparkles"/></svg>
+  </div>
+</div>
+
+<!-- Top Two-Column Layout -->
+<div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
+
+  <!-- Left: Upload / Import -->
+  <div class="card bg-cream-surface border border-cream-border rounded-xl p-6 flex flex-col gap-5 relative overflow-hidden">
+    <h3 class="text-[11px] font-bold text-text-secondary uppercase tracking-wider border-b border-cream-border pb-2 w-full m-0">Upload Student Roster</h3>
+
+    <div id="uploadZone" class="flex flex-col items-center justify-center text-center gap-3 py-6 rounded-xl border-2 border-dashed border-cream-border hover:border-accent/40 cursor-pointer transition-colors"
+         onclick="document.getElementById('excelFile').click()">
+      <svg class="w-9 h-9 text-accent opacity-60" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/>
+      </svg>
+      <div>
+        <div class="text-[13.5px] font-semibold text-text-primary">Click to browse or drag & drop</div>
+        <div class="text-[11.5px] text-text-secondary mt-0.5">.xlsx, .xls or .csv · Columns: Roll No, Name, Year, Section</div>
+      </div>
+      <button class="btn-ripple btn-primary h-[34px] px-5 text-[12px] mt-1" type="button" onclick="event.stopPropagation(); document.getElementById('excelFile').click()">Browse File...</button>
+      <input type="file" id="excelFile" accept=".xlsx, .xls, .csv" class="hidden" onchange="window.handleExcelUpload(event)">
+    </div>
+
+    <!-- Preview (hidden until file selected) -->
+    <div class="hidden" id="uploadPreview">
+      <div class="flex items-center justify-between mb-3">
+        <span class="text-[11px] font-bold text-text-secondary uppercase tracking-wider">Import Preview</span>
+        <span id="previewStats" class="badge badge-upcoming">Found 0 rows</span>
+      </div>
+      <div class="rounded-xl border border-cream-border overflow-hidden mb-4 max-h-[220px] overflow-y-auto">
+        <table class="data-table !w-full">
+          <thead class="sticky top-0 bg-cream-surface z-10">
+            <tr><th>Roll No.</th><th>Name</th><th>Year</th><th>Section</th></tr>
+          </thead>
+          <tbody id="previewTableBody"></tbody>
+        </table>
+      </div>
+      <div class="flex items-center gap-2">
+        <button class="btn-ripple btn-primary h-[34px] px-5 text-[12px]" onclick="window.confirmImport()">Confirm &amp; Import</button>
+        <button class="btn-ripple btn-secondary h-[34px] px-5 text-[12px]" onclick="window.cancelImport()">Cancel</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Right: Filter & Search -->
+  <div class="card bg-cream-surface border border-cream-border rounded-xl p-6 flex flex-col gap-5">
+    <h3 class="text-[11px] font-bold text-text-secondary uppercase tracking-wider border-b border-cream-border pb-2 w-full m-0">Filter Students</h3>
+
+    <div class="flex flex-col gap-3">
+      <div class="flex flex-col gap-1">
+        <label class="text-[11px] font-semibold text-text-secondary uppercase tracking-wider">Filter by Year</label>
+        <select id="filterStudentYear" class="select-field w-full" onchange="window.filterStudentTable()">
+          <option value="">All Years</option>
+        </select>
+      </div>
+
+      <div class="flex flex-col gap-1">
+        <label class="text-[11px] font-semibold text-text-secondary uppercase tracking-wider">Filter by Section</label>
+        <select id="filterStudentSection" class="select-field w-full" onchange="window.filterStudentTable()">
+          <option value="">All Sections</option>
+        </select>
+      </div>
+
+      <div class="flex flex-col gap-1">
+        <label class="text-[11px] font-semibold text-text-secondary uppercase tracking-wider">Search</label>
+        <div class="relative">
+          <span class="absolute left-3 top-1/2 -translate-y-1/2 text-text-muted">
+            <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+          </span>
+          <input type="text" id="filterStudentName" class="input-field !pl-9" placeholder="Search name or roll no..." oninput="window.filterStudentTable()">
+        </div>
+      </div>
+    </div>
+
+    <!-- Quick Stats -->
+    <div class="mt-auto pt-3 border-t border-cream-border grid grid-cols-2 gap-3">
+      <div class="flex flex-col gap-0.5">
+        <span class="text-[10px] font-semibold uppercase tracking-wider text-text-secondary">Total Students</span>
+        <span class="font-mono text-[22px] font-medium text-text-primary" id="statTotalStudents">—</span>
+      </div>
+      <div class="flex flex-col gap-0.5">
+        <span class="text-[10px] font-semibold uppercase tracking-wider text-text-secondary">Sections</span>
+        <span class="font-mono text-[22px] font-medium text-text-primary" id="statTotalSections">—</span>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<!-- Student Roster Table -->
+<div class="card bg-cream-surface border border-cream-border rounded-xl overflow-hidden">
+  <div class="flex items-center justify-between px-6 py-4 border-b border-cream-border">
+    <div class="flex items-center gap-2">
+      <svg class="w-4 h-4 text-accent" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+      <span class="text-[12px] font-bold text-text-primary uppercase tracking-wider">Student Roster</span>
+    </div>
+    <span class="text-[10px] text-text-secondary font-medium">Showing filtered results</span>
+  </div>
+
+  <div class="attendance-table-wrap">
+    <table class="data-table">
+      <thead>
+        <tr>
+          <th>Roll No.</th>
+          <th>Name</th>
+          <th>Year</th>
+          <th>Section</th>
+          <th>Attendance %</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+      <tbody id="studentsTableBody">
+        <tr><td colspan="6" class="empty-td text-center text-text-muted py-10">Loading students...</td></tr>
+      </tbody>
+    </table>
+  </div>
+</div>

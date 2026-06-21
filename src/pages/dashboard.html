@@ -1,0 +1,357 @@
+<!-- Dotted Background Grid Texture -->
+<div class="absolute inset-0 pointer-events-none opacity-[0.14] z-0 overflow-hidden" style="mix-blend-mode: multiply;">
+  <svg class="w-full h-full text-text-secondary"><use href="#doodle-dotted-grid"/></svg>
+</div>
+
+<!-- Background Doodles in Hero -->
+<div class="absolute top-2 right-12 w-72 h-36 pointer-events-none opacity-[0.28] flex items-start justify-end gap-4 z-0">
+  <!-- Paper plane with curved dashed trail -->
+  <svg viewBox="0 0 90 54" class="w-24 h-14 text-accent" fill="none" stroke="currentColor" stroke-linecap="round">
+    <path d="M4 50 C10 44, 22 36, 32 40 C42 44, 48 28, 58 30 C66 32, 75 18, 85 12" stroke-width="1.3" stroke-dasharray="4 2.5"/>
+    <circle cx="4" cy="50" r="2" stroke-width="1.2"/>
+    <path d="M80 14L66 22l6 3 12-11-9 10 2 5.5 5-6.5 2.5-1L80 14z" stroke-width="1.3" stroke-linejoin="round"/>
+  </svg>
+  <!-- Graduation cap top-right -->
+  <svg class="w-16 h-16 text-accent -mt-1" viewBox="0 0 24 24"><use href="#doodle-grad-cap"/></svg>
+</div>
+
+<!-- Background Watermark Doodles (3-5% opacity -> increased to 10-12%) -->
+<svg class="doodle-bg absolute top-[400px] left-8 w-32 h-32 text-accent opacity-[0.10] rotate-[-12deg] pointer-events-none"><use href="#doodle-cap"/></svg>
+<svg class="doodle-bg absolute top-[650px] right-12 w-36 h-36 text-accent opacity-[0.09] rotate-[15deg] pointer-events-none"><use href="#doodle-book"/></svg>
+<svg class="doodle-bg absolute bottom-16 left-12 w-40 h-40 text-accent opacity-[0.10] rotate-[-8deg] pointer-events-none"><use href="#doodle-campus"/></svg>
+
+<div class="page-header mb-8">
+  <h1 class="text-[32px] font-normal text-text-primary">
+    Good morning, <span class="font-serif-title text-accent">Admin</span>
+  </h1>
+  <p class="text-text-secondary mt-1 text-[13px]">Here's what's happening across campus today</p>
+</div>
+
+<!-- Metrics Row -->
+<div class="grid grid-cols-1 md:grid-cols-4 gap-4 mb-8" id="dashboardStats">
+  <!-- Spotlight Metric 1: Students -->
+  <div class="spotlight-card" id="card-stat-students">
+    <div class="spotlight-card-content flex flex-col w-full relative">
+      <div class="flex justify-between items-start mb-2">
+        <svg class="w-6 h-6 text-accent"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="9" cy="7" r="4" fill="none" stroke="currentColor" stroke-width="2"/><path d="M23 21v-2a4 4 0 0 0-3-3.87" fill="none" stroke="currentColor" stroke-width="2"/><path d="M16 3.13a4 4 0 0 1 0 7.75" fill="none" stroke="currentColor" stroke-width="2"/></svg>
+      </div>
+      <span class="text-[10px] uppercase tracking-wider font-semibold text-text-secondary">Students</span>
+      <div class="font-mono-stats text-[26px] font-medium text-text-primary mt-1"><span id="stat-students">0</span></div>
+      <span class="text-[10px] text-text-secondary mt-1 font-medium">Total registered</span>
+      <!-- ✦ sparkle doodle bottom-right, slightly overflowing -->
+      <svg class="absolute -bottom-1 -right-1 w-7 h-7 text-accent opacity-55 pointer-events-none" viewBox="0 0 24 24"><use href="#doodle-sparkles"/></svg>
+    </div>
+  </div>
+  
+  <!-- Spotlight Metric 2: Sections -->
+  <div class="spotlight-card" id="card-stat-sections">
+    <div class="spotlight-card-content flex flex-col w-full relative">
+      <div class="flex justify-between items-start mb-2">
+        <svg class="w-6 h-6 text-accent"><rect x="3" y="3" width="18" height="18" rx="2" ry="2" fill="none" stroke="currentColor" stroke-width="2"/><line x1="3" y1="9" x2="21" y2="9" stroke="currentColor" stroke-width="2"/><line x1="9" y1="21" x2="9" y2="9" stroke="currentColor" stroke-width="2"/></svg>
+      </div>
+      <span class="text-[10px] uppercase tracking-wider font-semibold text-text-secondary">Sections</span>
+      <div class="font-mono-stats text-[26px] font-medium text-text-primary mt-1"><span id="stat-sections">0</span></div>
+      <span class="text-[10px] text-text-secondary mt-1 font-medium flex items-center gap-1">Active sections</span>
+      <!-- grad cap doodle bottom-right, slightly overflowing -->
+      <svg class="absolute -bottom-1 -right-1 w-8 h-8 text-accent opacity-50 pointer-events-none" viewBox="0 0 24 24"><use href="#doodle-grad-cap"/></svg>
+    </div>
+  </div>
+
+  <!-- Spotlight Metric 3: Sessions Today -->
+  <div class="spotlight-card" id="card-stat-sessions-today">
+    <div class="spotlight-card-content flex flex-col w-full relative">
+      <div class="flex justify-between items-start mb-2">
+        <svg class="w-6 h-6 text-accent"><use href="#doodle-clock"/></svg>
+      </div>
+      <span class="text-[10px] uppercase tracking-wider font-semibold text-text-secondary">Sessions Today</span>
+      <div class="font-mono-stats text-[26px] font-medium text-text-primary mt-1"><span id="stat-sessions">0</span></div>
+      <span class="text-[10px] text-text-secondary mt-1 font-medium">No sessions yet</span>
+      <!-- alarm clock doodle bottom-right, slightly overflowing -->
+      <svg class="absolute -bottom-1 -right-1 w-8 h-8 text-accent opacity-50 pointer-events-none" viewBox="0 0 24 24"><use href="#doodle-alarm-clock"/></svg>
+    </div>
+  </div>
+
+  <!-- Spotlight Metric 4: Overall Avg -->
+  <div class="spotlight-card" id="card-stat-avg">
+    <div class="spotlight-card-content flex flex-col w-full relative">
+      <div class="flex justify-between items-start mb-2">
+        <svg class="w-6 h-6 text-accent"><use href="#doodle-grad-cap"/></svg>
+      </div>
+      <span class="text-[10px] uppercase tracking-wider font-semibold text-text-secondary">Overall Avg</span>
+      <div class="font-mono-stats text-[26px] font-medium text-accent mt-1"><span id="stat-avg">—</span></div>
+      <span class="text-[10px] text-text-secondary mt-1 font-medium">Overall presence rate</span>
+      <!-- sparkle star doodle bottom-right, slightly overflowing -->
+      <svg class="absolute -bottom-1 -right-1 w-7 h-7 text-accent opacity-55 pointer-events-none" viewBox="0 0 24 24"><use href="#doodle-star"/></svg>
+    </div>
+  </div>
+</div>
+
+<!-- Hidden elements for app.js safety -->
+<span id="stat-classes" class="hidden"></span>
+
+<!-- Grid Area -->
+<div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-6">
+  
+  <!-- Column 1: Quick Actions -->
+  <div class="intelligence-card relative overflow-hidden">
+    <div class="intelligence-card-header">
+      <span class="text-[12px] font-semibold text-text-primary">Quick Actions</span>
+      <svg class="w-3.5 h-3.5 text-text-secondary"><use href="#doodle-sparkle"/></svg>
+    </div>
+    <div class="flex flex-col gap-2.5 mt-4">
+      <!-- Mark Attendance (Active Green) -->
+      <button onclick="window.showPage('mark-attendance')" class="btn-ripple w-full h-[38px] flex justify-between items-center px-3.5 rounded-[8px] text-cream-base bg-sidebar-bg hover:opacity-95 transition-opacity">
+        <span class="flex items-center gap-2 text-[12.5px] font-medium">
+          <svg class="w-4 h-4"><use href="#doodle-checklist"/></svg>
+          Mark Attendance
+        </span>
+        <svg class="w-3.5 h-3.5 text-[#D9AE5C]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+      </button>
+
+      <!-- View Records -->
+      <button onclick="window.showPage('view-attendance')" class="btn-ripple w-full h-[38px] flex justify-between items-center px-3.5 rounded-[8px] text-text-primary bg-cream-elevated border border-cream-border hover:bg-cream-surface">
+        <span class="flex items-center gap-2 text-[12.5px] font-medium">
+          <svg class="w-4 h-4"><use href="#doodle-book"/></svg>
+          View Records
+        </span>
+        <svg class="w-3.5 h-3.5 text-text-secondary" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+      </button>
+
+      <!-- Generate Report -->
+      <button onclick="window.showPage('reports')" class="btn-ripple w-full h-[38px] flex justify-between items-center px-3.5 rounded-[8px] text-text-primary bg-cream-elevated border border-cream-border hover:bg-cream-surface">
+        <span class="flex items-center gap-2 text-[12.5px] font-medium">
+          <svg class="w-4 h-4"><use href="#doodle-document"/></svg>
+          Generate Report
+        </span>
+        <svg class="w-3.5 h-3.5 text-text-secondary" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+      </button>
+
+      <!-- Export Data (Subtle Green) -->
+      <button onclick="window.showPage('view-attendance')" class="btn-ripple w-full h-[38px] flex justify-between items-center px-3.5 rounded-[8px] text-success bg-[#2E6B42]/10 border border-[#2E6B42]/20 hover:bg-[#2E6B42]/20">
+        <span class="flex items-center gap-2 text-[12.5px] font-medium">
+          <svg class="w-4 h-4"><use href="#doodle-folder"/></svg>
+          Export Data
+        </span>
+        <svg class="w-3.5 h-3.5 text-success" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+      </button>
+
+      <!-- Task Board (Subtle Orange) -->
+      <button onclick="window.showPage('calendar')" class="btn-ripple w-full h-[38px] flex justify-between items-center px-3.5 rounded-[8px] text-[#C75C3D] bg-[#C75C3D]/10 border border-[#C75C3D]/20 hover:bg-[#C75C3D]/20">
+        <span class="flex items-center gap-2 text-[12.5px] font-medium">
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>
+          Task Board
+        </span>
+        <svg class="w-3.5 h-3.5 text-[#C75C3D]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+      </button>
+
+      <!-- Add New Class (Dashed button) -->
+      <div class="flex items-center justify-between gap-2 mt-1 relative">
+        <button onclick="window.showPage('manage')" class="btn-ripple w-full h-[36px] flex items-center justify-between px-3.5 rounded-[8px] text-text-primary bg-transparent hover:bg-cream-surface border-none text-[12.5px] font-medium">
+          <span>+ Add New Class</span>
+          <svg class="w-3.5 h-3.5 text-text-secondary" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+        </button>
+      </div>
+    </div>
+    <!-- Doodle bottom-right -->
+    <svg class="w-10 h-10 text-accent opacity-35 absolute bottom-1.5 right-1.5 pointer-events-none"><use href="#doodle-paper-plane"/></svg>
+    
+    <div class="mt-4 pt-4 border-t border-cream-border">
+      <label class="text-[11px] font-semibold text-text-secondary uppercase tracking-wider mb-2 block">Quick Select Class</label>
+      <div class="flex flex-col gap-2">
+        <select id="quickYear" class="select-field !text-[12.5px] w-full" onchange="window.populateSectionDropdowns(this.value, 'quickSection')"></select>
+        <select id="quickSection" class="select-field !text-[12.5px] w-full"><option value="">— Select Section —</option></select>
+        <button onclick="window.quickGoMark()" class="btn-ripple btn-primary w-full h-[32px] text-[12px] font-semibold mt-1">Mark Now →</button>
+      </div>
+    </div>
+  </div>
+  
+  <!-- Column 2: Today's Classes -->
+  <div class="intelligence-card relative overflow-hidden">
+    <div class="intelligence-card-header">
+      <div class="flex items-center gap-2">
+        <span class="text-[12px] font-semibold text-text-primary">Today's Classes</span>
+        <svg class="w-4 h-4 text-accent" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+      </div>
+      <a href="#" class="text-[10px] text-accent hover:underline font-semibold" onclick="window.showPage('view-attendance')">View All</a>
+    </div>
+    
+    <div class="flex flex-col" id="todaysClassesList">
+      <div class="py-8 text-center text-text-muted text-[12px]">Loading today's classes...</div>
+    </div>
+    <!-- Doodle bottom-right -->
+    <svg class="w-12 h-12 text-accent opacity-35 absolute -bottom-2 -right-2 pointer-events-none z-0"><use href="#doodle-alarm-clock"/></svg>
+  </div>
+  
+  <!-- Column 3: Recent Alerts -->
+  <div class="intelligence-card flex flex-col justify-between relative overflow-hidden">
+    <!-- Lightbulb doodle bottom-right corner, slightly overflowing -->
+    <svg class="absolute -bottom-2 -right-2 w-14 h-14 text-accent opacity-[0.22] pointer-events-none rotate-[12deg]" viewBox="0 0 24 24"><use href="#doodle-lightbulb"/></svg>
+    <div>
+      <div class="intelligence-card-header">
+        <div class="flex items-center gap-2">
+          <span class="text-[12px] font-semibold text-text-primary">Recent Alerts</span>
+        </div>
+        <a href="#" onclick="window.showPage('reports')" class="text-[10px] text-accent hover:underline font-semibold">View Reports</a>
+      </div>
+
+      
+      <div class="flex flex-col gap-1.5" id="recentAlertsList">
+        <div class="py-8 text-center text-text-muted text-[12px]">Loading alerts...</div>
+      </div>
+    </div>
+    <!-- Doodle bottom-right -->
+    <svg class="w-12 h-12 text-accent opacity-35 absolute -bottom-2 -right-2 pointer-events-none z-0"><use href="#doodle-lightbulb"/></svg>
+  </div>
+</div>
+
+<!-- Charts Row -->
+<div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-6">
+  
+  <!-- Card 1: Attendance Overview -->
+  <div class="card bg-cream-surface border border-cream-border rounded-xl p-5 relative overflow-hidden flex flex-col justify-between h-[235px]">
+    <div>
+      <div class="flex justify-between items-center mb-3">
+        <h3 class="text-[13.5px] font-semibold text-text-primary">Attendance Overview</h3>
+        <div class="flex items-center gap-1">
+          <span class="text-[10px] text-text-secondary">This Week Overview</span>
+          <svg class="w-3.5 h-3.5 text-accent"><use href="#doodle-star"/></svg>
+        </div>
+      </div>
+      
+      <!-- SVG Line Chart -->
+      <div class="w-full h-[145px] mt-2 relative">
+        <svg id="attendanceOverviewChart" viewBox="0 0 460 170" class="w-full h-full">
+          <!-- Gridlines -->
+          <line x1="45" y1="10" x2="445" y2="10" stroke="var(--cream-border)" stroke-width="0.8" />
+          <line x1="45" y1="38" x2="445" y2="38" stroke="var(--cream-border)" stroke-width="0.8" />
+          <line x1="45" y1="66" x2="445" y2="66" stroke="var(--cream-border)" stroke-width="0.8" />
+          <line x1="45" y1="94" x2="445" y2="94" stroke="var(--cream-border)" stroke-width="0.8" />
+          <line x1="45" y1="122" x2="445" y2="122" stroke="var(--cream-border)" stroke-width="0.8" />
+          <line x1="45" y1="150" x2="445" y2="150" stroke="var(--cream-border)" stroke-width="0.8" />
+          
+          <!-- Y-Axis Labels -->
+          <text x="35" y="14" class="text-[10px] font-medium text-text-secondary font-mono" text-anchor="end">100%</text>
+          <text x="35" y="42" class="text-[10px] font-medium text-text-secondary font-mono" text-anchor="end">80%</text>
+          <text x="35" y="70" class="text-[10px] font-medium text-text-secondary font-mono" text-anchor="end">60%</text>
+          <text x="35" y="98" class="text-[10px] font-medium text-text-secondary font-mono" text-anchor="end">40%</text>
+          <text x="35" y="126" class="text-[10px] font-medium text-text-secondary font-mono" text-anchor="end">20%</text>
+          <text x="35" y="154" class="text-[10px] font-medium text-text-secondary font-mono" text-anchor="end">0%</text>
+          
+          <!-- X-Axis Labels -->
+          <text x="50" y="167" class="text-[10.5px] font-medium text-text-secondary" text-anchor="middle">Mon</text>
+          <text x="110" y="167" class="text-[10.5px] font-medium text-text-secondary" text-anchor="middle">Tue</text>
+          <text x="170" y="167" class="text-[10.5px] font-medium text-text-secondary" text-anchor="middle">Wed</text>
+          <text x="230" y="167" class="text-[10.5px] font-medium text-text-secondary" text-anchor="middle">Thu</text>
+          <text x="290" y="167" class="text-[10.5px] font-medium text-text-secondary" text-anchor="middle">Fri</text>
+          <text x="350" y="167" class="text-[10.5px] font-medium text-text-secondary" text-anchor="middle">Sat</text>
+          <text x="410" y="167" class="text-[10.5px] font-medium text-text-secondary" text-anchor="middle">Sun</text>
+          
+          <g id="chartDataGroup">
+            <!-- Last Week (Gold Dashed Line) -->
+            <path d="M 50 66 L 110 59 L 170 61.8 L 230 63.2 L 290 66 L 350 59 L 410 68.8" fill="none" stroke="var(--accent)" stroke-width="1.8" stroke-dasharray="4,4" stroke-linecap="round" stroke-linejoin="round"/>
+            <circle cx="50" cy="66" r="3.5" fill="var(--cream-elevated)" stroke="var(--accent)" stroke-width="1.8" />
+            <circle cx="110" cy="59" r="3.5" fill="var(--cream-elevated)" stroke="var(--accent)" stroke-width="1.8" />
+            <circle cx="170" cy="61.8" r="3.5" fill="var(--cream-elevated)" stroke="var(--accent)" stroke-width="1.8" />
+            <circle cx="230" cy="63.2" r="3.5" fill="var(--cream-elevated)" stroke="var(--accent)" stroke-width="1.8" />
+            <circle cx="290" cy="66" r="3.5" fill="var(--cream-elevated)" stroke="var(--accent)" stroke-width="1.8" />
+            <circle cx="350" cy="59" r="3.5" fill="var(--cream-elevated)" stroke="var(--accent)" stroke-width="1.8" />
+            <circle cx="410" cy="68.8" r="3.5" fill="var(--cream-elevated)" stroke="var(--accent)" stroke-width="1.8" />
+            
+            <!-- This Week (Forest Green Solid Line) -->
+            <path d="M 50 52 L 110 63.2 L 170 31 L 230 32.4 L 290 38 L 350 59 L 410 38" fill="none" stroke="var(--success)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" />
+            <circle cx="50" cy="52" r="3.5" fill="var(--success)" stroke="var(--cream-elevated)" stroke-width="1.5" />
+            <circle cx="110" cy="63.2" r="3.5" fill="var(--success)" stroke="var(--cream-elevated)" stroke-width="1.5" />
+            <circle cx="170" cy="31" r="3.5" fill="var(--success)" stroke="var(--cream-elevated)" stroke-width="1.5" />
+            <circle cx="230" cy="32.4" r="3.5" fill="var(--success)" stroke="var(--cream-elevated)" stroke-width="1.5" />
+            <circle cx="290" cy="38" r="3.5" fill="var(--success)" stroke="var(--cream-elevated)" stroke-width="1.5" />
+            <circle cx="350" cy="59" r="3.5" fill="var(--success)" stroke="var(--cream-elevated)" stroke-width="1.5" />
+            <circle cx="410" cy="38" r="3.5" fill="var(--success)" stroke="var(--cream-elevated)" stroke-width="1.5" />
+          </g>
+        </svg>
+      </div>
+    </div>
+    
+    <!-- Legend -->
+    <div class="flex items-center gap-4 mt-1 text-[11px] text-text-secondary font-medium shrink-0">
+      <span class="flex items-center gap-1.5"><span class="w-3.5 h-[2.5px] rounded bg-success inline-block"></span> This Week</span>
+      <span class="flex items-center gap-1.5"><span class="w-3.5 h-[2.5px] rounded border-t-2 border-dashed border-accent inline-block"></span> Last Week</span>
+    </div>
+  </div>
+  
+  <!-- Card 2: Top Sections -->
+  <div class="card bg-cream-surface border border-cream-border rounded-xl p-5 relative overflow-hidden flex flex-col justify-between h-[235px]">
+    <div>
+      <div class="flex justify-between items-center mb-3">
+        <h3 class="text-[13.5px] font-semibold text-text-primary">Top Sections</h3>
+        <svg class="w-4 h-4 text-accent rotate-[-10deg]"><use href="#doodle-plane"/></svg>
+      </div>
+      
+      <!-- Progress Bars Stack -->
+      <div class="flex flex-col gap-2.5 mt-2" id="topSectionsList">
+        <div class="py-8 text-center text-text-muted text-[12px]">Loading sections...</div>
+      </div>
+    </div>
+  </div>
+  
+  <!-- Card 3: Average by Year -->
+  <div class="card bg-cream-surface border border-cream-border rounded-xl p-5 relative overflow-hidden flex flex-col justify-between h-[235px]">
+    <div>
+      <div class="flex justify-between items-center mb-2">
+        <h3 class="text-[13.5px] font-semibold text-text-primary">Average by Year</h3>
+        <svg class="w-8 h-8 text-accent rotate-[15deg] absolute right-4 top-4 opacity-35 pointer-events-none"><use href="#doodle-cap"/></svg>
+      </div>
+      
+      <div class="flex items-center justify-between mt-3 gap-2" id="averageByYearContainer">
+        <div class="py-8 text-center text-text-muted text-[12px] w-full">Loading years...</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Dashboard Table Section -->
+<div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-6">
+  <div class="card bg-cream-surface border border-cream-border rounded-xl p-6 md:col-span-2 relative overflow-hidden">
+    <div class="flex items-center justify-between mb-4">
+      <h3 class="text-[15px] font-semibold text-text-primary">Recent Attendance Sessions</h3>
+      <button onclick="window.showPage('view-attendance')" class="btn-ripple btn-secondary h-[32px] text-[12px]">View All Records</button>
+    </div>
+    <div class="attendance-table-wrap">
+      <table class="data-table">
+        <thead>
+          <tr>
+            <th>Date</th>
+            <th>Year</th>
+            <th>Section</th>
+            <th>Subject</th>
+            <th>Present</th>
+            <th>Absent</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+        <tbody id="recentSessionsBody">
+          <tr><td colspan="7" class="empty-state-message text-center text-text-muted py-8">Loading sessions...</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+  
+  <div class="card bg-cream-surface border border-cream-border rounded-xl p-6 md:col-span-1">
+    <h3 class="text-[15px] font-semibold text-text-primary mb-4">Critical Attendance Dips</h3>
+    <div class="flex flex-col gap-3" id="lowAttendanceList">
+       <div class="empty-state-message text-center text-text-muted py-8">Loading alerts...</div>
+    </div>
+  </div>
+</div>
+
+<!-- Dashboard Footer -->
+<div class="mt-8 pt-4 border-t border-cream-border flex items-center justify-between text-[11px] text-text-secondary font-medium w-full">
+  <span>&copy; 2026 AttendAura. All rights reserved.</span>
+  <svg class="w-4 h-4 text-accent"><use href="#doodle-heart"/></svg>
+  <div class="flex gap-3">
+    <a href="#" class="hover:text-accent">Privacy Policy</a>
+    <span class="opacity-30">|</span>
+    <a href="#" class="hover:text-accent">Terms of Service</a>
+    <span class="opacity-30">|</span>
+    <a href="#" class="hover:text-accent">Help & Support</a>
+  </div>
+</div>

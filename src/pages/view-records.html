@@ -1,0 +1,60 @@
+<div class="page-header mb-8 flex justify-between items-start">
+  <div>
+    <h1 class="text-[32px] font-normal text-text-primary">
+      View <span class="font-serif-title text-accent">Records</span>
+    </h1>
+    <p class="text-text-secondary mt-1 text-[13px]">Browse and export all attendance sessions.</p>
+  </div>
+  <!-- Doodles: bar-chart + trend-arrow -->
+  <div class="flex items-center gap-2 opacity-25 pointer-events-none shrink-0 -mt-2">
+    <svg class="w-14 h-14 text-accent" viewBox="0 0 60 60"><use href="#doodle-bar-chart"/></svg>
+    <svg class="w-10 h-10 text-accent rotate-[-5deg]" viewBox="0 0 36 36"><use href="#doodle-trend-arrow"/></svg>
+  </div>
+</div>
+
+<div class="card bg-cream-surface border border-cream-border rounded-xl p-5 mb-6">
+  <div class="grid grid-cols-1 md:grid-cols-6 gap-3 items-end">
+    <div class="flex flex-col gap-1 flex-[1.5]">
+      <label class="text-[11px] font-semibold text-text-secondary uppercase tracking-wider">Year / Batch</label>
+      <select id="viewYear" class="select-field" onchange="window.loadViewSections()"></select>
+    </div>
+    <div class="flex flex-col gap-1 flex-[1.5]">
+      <label class="text-[11px] font-semibold text-text-secondary uppercase tracking-wider">Section</label>
+      <select id="viewSection" class="select-field"><option value="">— All Sections —</option></select>
+    </div>
+    <div class="flex flex-col gap-1 flex-[1.2]">
+      <label class="text-[11px] font-semibold text-text-secondary uppercase tracking-wider">Date From</label>
+      <input type="date" id="viewDateFrom" class="input-field">
+    </div>
+    <div class="flex flex-col gap-1 flex-[1.2]">
+      <label class="text-[11px] font-semibold text-text-secondary uppercase tracking-wider">Date To</label>
+      <input type="date" id="viewDateTo" class="input-field">
+    </div>
+    <button class="btn-ripple btn-primary h-[36px]" onclick="window.loadAttendanceRecords()">Filter</button>
+    <button class="btn-ripple btn-secondary h-[36px]" onclick="window.exportToCSV()">⬇ Export CSV</button>
+  </div>
+</div>
+
+<div class="card bg-cream-surface border border-cream-border rounded-xl p-6 relative overflow-hidden">
+  <!-- Doodle watermark: dashed circle -->
+  <svg class="absolute -bottom-6 -right-6 w-28 h-28 text-accent opacity-[0.07] pointer-events-none" viewBox="0 0 60 60"><use href="#doodle-dashed-circle"/></svg>
+  <div class="attendance-table-wrap">
+    <table class="data-table">
+      <thead>
+        <tr>
+          <th>Date</th>
+          <th>Year</th>
+          <th>Section</th>
+          <th>Subject</th>
+          <th>Present</th>
+          <th>Absent</th>
+          <th>%</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+      <tbody id="recordsTableBody">
+        <tr><td colspan="8" class="empty-td text-center text-text-muted py-8">Select dates and click Filter to view records</td></tr>
+      </tbody>
+    </table>
+  </div>
+</div>

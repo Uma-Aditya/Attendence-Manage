@@ -1,0 +1,140 @@
+<div class="page-header mb-8 flex justify-between items-center relative">
+  <div>
+    <h1 class="text-[32px] font-normal text-text-primary">
+      Attendance <span class="font-serif-title text-accent">Reports</span>
+    </h1>
+    <p class="text-text-secondary mt-1 text-[13px]">Attendance analytics and export tools.</p>
+  </div>
+  <svg class="w-20 h-20 text-accent opacity-15 pointer-events-none -mt-4"><use href="#doodle-analytics"/></svg>
+</div>
+
+<!-- Selection Cards (Row 1) -->
+<div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-6">
+  <!-- Selection 1 -->
+  <div class="card bg-cream-surface border border-cream-border rounded-xl p-5 cursor-pointer hover:border-accent hover:bg-accent-subtle transition-all" id="report-type-section" onclick="window.selectReportType('section')">
+    <div class="flex items-center gap-3">
+      <div class="w-8 h-8 bg-cream-elevated border border-cream-border rounded-lg flex items-center justify-center text-text-secondary">
+        <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+      </div>
+      <div>
+        <h4 class="text-[13.5px] font-semibold text-text-primary">Section Report</h4>
+        <p class="text-[11.5px] text-text-secondary mt-0.5">Attendance summary for specific class</p>
+      </div>
+    </div>
+  </div>
+  <!-- Selection 2 -->
+  <div class="card bg-cream-surface border border-cream-border rounded-xl p-5 cursor-pointer hover:border-accent hover:bg-accent-subtle transition-all" id="report-type-student" onclick="window.selectReportType('student')">
+    <div class="flex items-center gap-3">
+      <div class="w-8 h-8 bg-cream-elevated border border-cream-border rounded-lg flex items-center justify-center text-text-secondary">
+        <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+      </div>
+      <div>
+        <h4 class="text-[13.5px] font-semibold text-text-primary">Student Report</h4>
+        <p class="text-[11.5px] text-text-secondary mt-0.5">Individual student attendance profile</p>
+      </div>
+    </div>
+  </div>
+  <!-- Selection 3 -->
+  <div class="card bg-cream-surface border border-cream-border rounded-xl p-5 cursor-pointer hover:border-accent hover:bg-accent-subtle transition-all" id="report-type-low" onclick="window.selectReportType('low')">
+    <div class="flex items-center gap-3">
+      <div class="w-8 h-8 bg-cream-elevated border border-cream-border rounded-lg flex items-center justify-center text-text-secondary">
+        <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/></svg>
+      </div>
+      <div>
+        <h4 class="text-[13.5px] font-semibold text-text-primary">Low Attendance</h4>
+        <p class="text-[11.5px] text-text-secondary mt-0.5">Students below the 75% threshold</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Filter Card (Row 2) -->
+<div class="card bg-cream-surface border border-cream-border rounded-xl p-5 mb-6">
+  <div class="grid grid-cols-1 md:grid-cols-6 gap-3 items-end">
+    <div class="flex flex-col gap-1">
+      <label class="text-[11px] font-semibold text-text-secondary uppercase tracking-wider">Year / Batch</label>
+      <select id="reportYear" class="select-field" onchange="window.loadReportSections()"></select>
+    </div>
+    <div class="flex flex-col gap-1">
+      <label class="text-[11px] font-semibold text-text-secondary uppercase tracking-wider">Section</label>
+      <select id="reportSection" class="select-field"><option value="">— Select Section —</option></select>
+    </div>
+    <div class="flex flex-col gap-1">
+      <label class="text-[11px] font-semibold text-text-secondary uppercase tracking-wider">Date From (Optional)</label>
+      <input type="date" id="reportFrom" class="input-field">
+    </div>
+    <div class="flex flex-col gap-1">
+      <label class="text-[11px] font-semibold text-text-secondary uppercase tracking-wider">Date To (Optional)</label>
+      <input type="date" id="reportTo" class="input-field">
+    </div>
+    <div class="flex flex-col gap-1 hidden" id="studentSearchReportGroup">
+      <label class="text-[11px] font-semibold text-text-secondary uppercase tracking-wider">Student ID/Name</label>
+      <input type="text" id="reportStudentSearch" class="input-field" placeholder="e.g. 10101">
+    </div>
+    <button class="btn-ripple btn-primary h-[36px]" onclick="window.generateReport()">Generate Report</button>
+  </div>
+</div>
+
+<!-- Output Card (Row 3) -->
+<div class="grid grid-cols-1 md:grid-cols-3 gap-6" id="reportContent" style="display: none;">
+  <!-- Report Cover Card -->
+  <div class="card bg-cream-surface border border-cream-border rounded-xl p-5 md:col-span-1 flex flex-col items-center justify-between h-[235px] relative overflow-hidden text-center select-none">
+    <!-- Large corner doodles -->
+    <svg class="doodle-bg absolute top-2 right-2 w-16 h-16 text-accent opacity-15 pointer-events-none rotate-[10deg]"><use href="#doodle-analytics"/></svg>
+    <svg class="doodle-bg absolute top-8 left-2 w-12 h-10 text-accent opacity-15 pointer-events-none rotate-[-15deg]"><use href="#doodle-paper-plane"/></svg>
+    <svg class="doodle-bg absolute bottom-2 left-3 w-14 h-14 text-accent opacity-15 pointer-events-none rotate-[12deg]"><use href="#doodle-books-stack"/></svg>
+    <svg class="doodle-bg absolute bottom-6 right-2 w-8 h-8 text-accent opacity-15 pointer-events-none rotate-[-8deg]"><use href="#doodle-sparkles"/></svg>
+    
+    <div class="my-auto flex flex-col items-center justify-center">
+      <h2 class="text-[20px] font-serif font-bold text-text-primary tracking-tight" id="reportCoverTitle">Attendance Report</h2>
+      <p class="text-[13px] text-text-secondary mt-1 font-medium italic" id="reportCoverPeriod">All Batches</p>
+      <div class="flex items-center gap-2 mt-3 w-full justify-center opacity-65">
+        <span class="h-[1px] w-8 bg-cream-border"></span>
+        <svg class="w-4 h-4 text-accent"><use href="#doodle-sparkle"/></svg>
+        <span class="h-[1px] w-8 bg-cream-border"></span>
+      </div>
+    </div>
+    
+    <p class="text-[10px] text-text-muted mt-auto" id="reportCoverDate">Generated on May 16, 2024</p>
+  </div>
+
+  <!-- Class Overview -->
+  <div class="card bg-cream-surface border border-cream-border rounded-xl p-5 md:col-span-1">
+    <h3 class="text-[13px] font-bold text-text-primary uppercase tracking-wider border-b border-cream-border pb-2 mb-4">Class Overview</h3>
+    <div class="report-stats flex flex-col gap-3" id="reportStats"></div>
+  </div>
+  
+  <!-- Period Chart -->
+  <div class="card bg-cream-surface border border-cream-border rounded-xl p-5 md:col-span-2">
+    <h3 class="text-[13px] font-bold text-text-primary uppercase tracking-wider border-b border-cream-border pb-2 mb-4">Period-wise Attendance</h3>
+    <div class="period-chart flex flex-col gap-3" id="periodChart"></div>
+  </div>
+  
+  <!-- Student Performance Table -->
+  <div class="card bg-cream-surface border border-cream-border rounded-xl p-6 md:col-span-3 relative overflow-hidden">
+    <!-- Corner doodles for export section -->
+    <svg class="doodle-bg absolute bottom-2 right-2 w-14 h-14 text-accent opacity-15 pointer-events-none rotate-[10deg]"><use href="#doodle-document"/></svg>
+    <svg class="doodle-bg absolute bottom-2 left-2 w-14 h-14 text-accent opacity-15 pointer-events-none rotate-[-10deg]"><use href="#doodle-folder"/></svg>
+    
+    <div class="flex items-center justify-between mb-4 flex-wrap gap-3">
+      <h3 class="text-[15px] font-semibold m-0 text-text-primary">Student Performance</h3>
+      <button class="btn-ripple btn-secondary h-[32px] text-[12px]" onclick="window.exportReportCSV()">⬇ Export Data</button>
+    </div>
+    <div class="attendance-table-wrap">
+      <table class="data-table">
+        <thead>
+          <tr>
+            <th>Roll No.</th>
+            <th>Name</th>
+            <th>Total Classes</th>
+            <th>Present</th>
+            <th>Absent</th>
+            <th>%</th>
+            <th>Status</th>
+          </tr>
+        </thead>
+        <tbody id="reportTableBody"></tbody>
+      </table>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,191 @@
+<div class="page-header mb-8 flex justify-between items-center relative">
+  <div>
+    <h1 class="text-[32px] font-normal text-text-primary">
+      Mark <span class="font-serif-title text-accent">Attendance</span>
+    </h1>
+    <p class="text-text-secondary mt-1 text-[13px]">Select a class and mark student attendance by session and period.</p>
+  </div>
+  <!-- Top-right Hero Doodle: paper plane with loop trail -->
+  <div class="opacity-25 pointer-events-none select-none z-0 shrink-0">
+    <svg class="w-24 h-16 text-accent" viewBox="0 0 60 60"><use href="#doodle-plane-with-trail"/></svg>
+  </div>
+</div>
+
+<!-- Step 1 Card -->
+<div class="mb-2 text-[10px] font-bold text-text-secondary uppercase tracking-wider">Step 1: Select Class & Date</div>
+<div class="card bg-cream-surface border border-cream-border rounded-xl p-6 mb-6" id="stepSelectClass">
+  <div class="grid grid-cols-1 md:grid-cols-5 gap-4 items-end">
+    <div class="flex flex-col gap-1.5">
+      <label class="text-[11px] font-semibold text-text-secondary uppercase tracking-wider">Year / Batch</label>
+      <select id="markYear" class="select-field w-full" onchange="window.onMarkYearChange()"></select>
+    </div>
+    <div class="flex flex-col gap-1.5">
+      <label class="text-[11px] font-semibold text-text-secondary uppercase tracking-wider">Section</label>
+      <select id="markSection" class="select-field w-full"><option value="">— Select Section —</option></select>
+    </div>
+    <div class="flex flex-col gap-1.5">
+      <label class="text-[11px] font-semibold text-text-secondary uppercase tracking-wider">Date</label>
+      <input type="date" id="markDate" class="input-field w-full">
+    </div>
+    <div class="flex flex-col gap-1.5">
+      <label class="text-[11px] font-semibold text-text-secondary uppercase tracking-wider">Subject (Optional)</label>
+      <input type="text" id="markSubject" class="input-field w-full" placeholder="e.g. DBMS">
+    </div>
+    <button class="btn-ripple bg-accent text-[#2C3E35] font-bold w-full h-[36px] rounded-lg hover:opacity-90 transition-all" onclick="window.loadStudentsForMarking()">Load →</button>
+  </div>
+</div>
+
+<!-- Step 2 Card / Attendance marking section -->
+<div class="mb-2 text-[10px] font-bold text-text-secondary uppercase tracking-wider">Step 2: Mark Attendance</div>
+<div class="hidden" id="stepMarkAttendance">
+  
+  <!-- Class metadata summary banner -->
+  <div class="flex flex-col md:flex-row md:items-center justify-between border-b border-cream-border pb-4 mb-4 gap-4">
+    <div>
+      <h3 id="markClassLabel" class="text-[20px] font-semibold text-text-primary"></h3>
+      <p class="text-[12px] font-mono text-text-secondary mt-1" id="markDateLabel"></p>
+    </div>
+    <div class="flex gap-2.5">
+      <span class="text-[12px] font-mono text-text-secondary bg-cream-elevated px-3 py-1 rounded border border-cream-border flex items-center" id="studentCountBadge">0 students</span>
+    </div>
+  </div>
+
+  <!-- Dual session parallel layouts -->
+  <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-6">
+    
+    <!-- Morning Session Card -->
+    <div class="card bg-cream-surface border border-cream-border rounded-xl p-6 relative flex flex-col justify-between overflow-hidden">
+      <!-- Sunburst background doodle -->
+      <div class="absolute right-4 bottom-4 w-28 h-28 text-accent opacity-[0.05] pointer-events-none select-none z-0">
+        <svg class="w-full h-full" viewBox="0 0 60 60"><use href="#doodle-sunburst"/></svg>
+      </div>
+
+      <div class="relative z-10">
+        <!-- Header -->
+        <div class="flex items-center justify-between border-b border-cream-border pb-4 mb-4">
+          <div class="flex items-center gap-2">
+            <span class="text-[18px]">☀</span>
+            <h3 class="text-[15px] font-bold text-text-primary uppercase tracking-wider">Morning Session</h3>
+          </div>
+          <span class="bg-success-bg text-success text-[11px] font-semibold px-2 py-0.5 rounded border border-success/20">4 Periods</span>
+        </div>
+
+        <!-- Absentee Input -->
+        <div class="mb-6">
+          <label class="block text-[11.5px] font-semibold text-text-secondary uppercase tracking-wider mb-1.5">Mark Absent (Roll Nos.)</label>
+          <div class="flex gap-3 items-center">
+            <div class="flex-1">
+              <input type="text" id="morningAbsenteeInput" class="input-field font-mono text-[14px] w-full" placeholder="e.g. 3, 5, 12">
+            </div>
+            <button class="btn-ripple border border-danger text-danger bg-transparent hover:bg-danger-bg rounded-lg px-4 h-[36px] font-semibold transition-all" onclick="window.applyMorningAbsentees()">Apply</button>
+          </div>
+          <span class="block text-[11px] text-text-secondary mt-1">Enter roll numbers separated by commas.</span>
+        </div>
+
+        <!-- Attendance Table -->
+        <div class="attendance-table-wrap overflow-x-auto max-h-[480px]">
+          <table class="attendance-table w-full">
+            <thead>
+              <tr>
+                <th class="w-[80px]">Roll No</th>
+                <th>Student Name</th>
+                <th class="text-center w-[50px] cursor-pointer hover:underline" onclick="window.toggleAllMorningPeriod(1)" title="Toggle P1">P1</th>
+                <th class="text-center w-[50px] cursor-pointer hover:underline" onclick="window.toggleAllMorningPeriod(2)" title="Toggle P2">P2</th>
+                <th class="text-center w-[50px] cursor-pointer hover:underline" onclick="window.toggleAllMorningPeriod(3)" title="Toggle P3">P3</th>
+                <th class="text-center w-[50px] cursor-pointer hover:underline" onclick="window.toggleAllMorningPeriod(4)" title="Toggle P4">P4</th>
+              </tr>
+            </thead>
+            <tbody id="morningAttendanceBody">
+              <!-- Rendered dynamically -->
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- Afternoon Session Card -->
+    <div class="card bg-cream-surface border border-cream-border rounded-xl p-6 relative flex flex-col justify-between overflow-hidden">
+      <!-- Cloud background doodle -->
+      <div class="absolute right-4 bottom-4 w-28 h-24 text-accent opacity-[0.05] pointer-events-none select-none z-0">
+        <svg class="w-full h-full" viewBox="0 0 60 51"><use href="#doodle-cloud"/></svg>
+      </div>
+
+      <div class="relative z-10">
+        <!-- Header -->
+        <div class="flex items-center justify-between border-b border-cream-border pb-4 mb-4">
+          <div class="flex items-center gap-2">
+            <span class="text-[18px]">☁</span>
+            <h3 class="text-[15px] font-bold text-text-primary uppercase tracking-wider">Afternoon Session</h3>
+          </div>
+          <span class="bg-success-bg text-success text-[11px] font-semibold px-2 py-0.5 rounded border border-success/20">3 Periods</span>
+        </div>
+
+        <!-- Absentee Input -->
+        <div class="mb-6">
+          <label class="block text-[11.5px] font-semibold text-text-secondary uppercase tracking-wider mb-1.5">Mark Absent (Roll Nos.)</label>
+          <div class="flex gap-3 items-center">
+            <div class="flex-1">
+              <input type="text" id="afternoonAbsenteeInput" class="input-field font-mono text-[14px] w-full" placeholder="e.g. 2, 8, 15">
+            </div>
+            <button class="btn-ripple border border-danger text-danger bg-transparent hover:bg-danger-bg rounded-lg px-4 h-[36px] font-semibold transition-all" onclick="window.applyAfternoonAbsentees()">Apply</button>
+          </div>
+          <span class="block text-[11px] text-text-secondary mt-1">Enter roll numbers separated by commas.</span>
+        </div>
+
+        <!-- Attendance Table -->
+        <div class="attendance-table-wrap overflow-x-auto max-h-[480px]">
+          <table class="attendance-table w-full">
+            <thead>
+              <tr>
+                <th class="w-[80px]">Roll No</th>
+                <th>Student Name</th>
+                <th class="text-center w-[50px] cursor-pointer hover:underline" onclick="window.toggleAllAfternoonPeriod(5)" title="Toggle P5">P5</th>
+                <th class="text-center w-[50px] cursor-pointer hover:underline" onclick="window.toggleAllAfternoonPeriod(6)" title="Toggle P6">P6</th>
+                <th class="text-center w-[50px] cursor-pointer hover:underline" onclick="window.toggleAllAfternoonPeriod(7)" title="Toggle P7">P7</th>
+              </tr>
+            </thead>
+            <tbody id="afternoonAttendanceBody">
+              <!-- Rendered dynamically -->
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Bottom actions bar / Legend & Save Buttons -->
+  <div class="flex flex-col md:flex-row md:items-center justify-between bg-cream-surface p-4 border border-cream-border rounded-xl gap-4 relative mb-12">
+    <!-- Lightbulb doodle at the bottom-left corner of the page area -->
+    <div class="absolute left-2 -bottom-20 w-24 h-24 text-accent opacity-[0.04] pointer-events-none select-none z-0">
+      <svg class="w-full h-full" viewBox="0 0 24 24"><use href="#doodle-lightbulb"/></svg>
+    </div>
+
+    <!-- Tip & Legend -->
+    <div class="flex flex-col gap-2 relative z-10">
+      <div class="flex items-center gap-2 text-[13px] text-text-secondary">
+        <span>💡</span>
+        <span><strong>Tip:</strong> All students are marked as present by default.</span>
+      </div>
+      <!-- Checkbox state legend -->
+      <div class="flex items-center gap-4 text-[12px] text-text-secondary mt-1">
+        <div class="flex items-center gap-1.5">
+          <span class="w-5 h-5 rounded border border-success text-success flex items-center justify-center font-bold text-[10px] bg-white">✓</span>
+          <span>Present (Default)</span>
+        </div>
+        <div class="flex items-center gap-1.5">
+          <span class="w-5 h-5 rounded border border-danger text-danger flex items-center justify-center font-bold text-[10px] bg-white">✗</span>
+          <span>Absent</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Actions -->
+    <div class="flex items-center gap-3 relative z-10">
+      <button class="btn-ripple btn-secondary h-[38px] px-6 text-[13.5px] rounded-lg" onclick="window.clearAllAbsentees()">Reset All</button>
+      <button class="btn-ripple bg-[#2C3E35] text-white font-semibold h-[38px] px-6 text-[13.5px] rounded-lg hover:opacity-90 flex items-center" onclick="window.submitAttendance()" id="saveAttendanceBtn">
+        <svg class="w-4 h-4 mr-2" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><polyline points="17 21 17 13 7 13 7 21"/><polyline points="7 3 7 8 15 8"/></svg>
+        Save Attendance
+      </button>
+    </div>
+  </div>
+</div>
