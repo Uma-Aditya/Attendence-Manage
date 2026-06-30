@@ -258,7 +258,15 @@ export async function submitAttendance() {
         const { sId, dt, subj } = state.currentSessionMeta;
         
         const { data: { session } } = await _sb.auth.getSession();
-        const adminId = session?.user?.id || null;
+        let adminId = session?.user?.id || null;
+
+        // Verify if the admin profile exists in public.admin_profiles to prevent foreign key violations
+        if (adminId) {
+            const { data: prof, error: profErr } = await _sb.from('admin_profiles').select('id').eq('id', adminId).maybeSingle();
+            if (profErr || !prof) {
+                adminId = null;
+            }
+        }
 
         if (!sesId) {
             const { data: sData, error: sErr } = await _sb.from('attendance_sessions').insert(

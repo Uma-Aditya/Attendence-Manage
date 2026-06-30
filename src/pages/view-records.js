@@ -196,7 +196,15 @@ export async function saveEditedAttendance() {
     showToast("Saving changes...", "info");
     try {
         const { data: { session } } = await _sb.auth.getSession();
-        const adminId = session?.user?.id || null;
+        let adminId = session?.user?.id || null;
+
+        // Verify if the admin profile exists in public.admin_profiles to prevent foreign key violations
+        if (adminId) {
+            const { data: prof, error: profErr } = await _sb.from('admin_profiles').select('id').eq('id', adminId).maybeSingle();
+            if (profErr || !prof) {
+                adminId = null;
+            }
+        }
 
         const payload = state.currentEditRecords.map(r => ({
             id: r.id,
