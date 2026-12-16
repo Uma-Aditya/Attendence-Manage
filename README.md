@@ -1,4 +1,4 @@
-# AttendAura — Academic Attendance Management System
+# AttendAura : Academic Attendance Management System
 
 AttendAura is a web-based attendance tracking and academic administration application built for colleges and educational institutions. It provides administrators with tools to manage academic years and sections, bulk-import student rosters from spreadsheets, mark 7-period daily attendance, inspect and edit historical records, and export attendance reports.
 
